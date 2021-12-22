@@ -6,7 +6,7 @@ import NavDropdown from 'react-bootstrap/NavDropdown';
 function NavComponent() {
     return (
       <div className="NavComponent">
-        <Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
+        <Navbar className="mb-2" collapseOnSelect expand="lg" bg="dark" variant="dark">
             <Container fluid>
                 <Navbar.Brand href="/">SinhalaUnicode.TK</Navbar.Brand>
                 <Navbar.Toggle aria-controls="responsive-navbar-nav" />

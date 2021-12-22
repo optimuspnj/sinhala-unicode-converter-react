@@ -1,11 +1,40 @@
 import Container from 'react-bootstrap/Container';
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
 
 function About() {
 
   return (
     <div className="About">
           <Container fluid>
-            About
+            <Row>
+              <Col className="text-center">
+                <h1>About</h1>
+					      <h3>මෙම අඩවිය ගැන.</h3>
+              </Col>  
+            </Row>
+            <Row>
+              <Col>
+                <h3 className="text-center">Disclaimer</h3>
+					      <ul>
+						      <li>This project has been initiated for non-commercial and educational use only.</li>
+						      <li>All the converters are based on the free converter which is provide by School of Computing, Univercity of Colombo, Sri Lanka.</li>
+						      <li>This site is for solving minor problems with the original converter.</li>
+						      <li>Helakuru is a brand name of Bhasha Lanka company. The ownership of that brandname stays with their authority. The reason for using that brand name, because it is very familiar with users for Singlish typing.</li>
+						      <li>Sinhala unicode to FMAbhaya converter is based on <a href="https://projects.malinthe.com/converter/" target="_blank" rel="noopener noreferrer">this</a> converter which is also based on UCSC converters.</li>
+					      </ul>
+              </Col>
+              <Col>
+                <h3 className="text-center">වියාචනය</h3>
+					      <ul>
+						      <li>මෙම ව්‍යාපෘතිය මුළුමනින්ම අධ්‍යාපනික අරමුණු සහිතව සහ කිසිම ආකාරයක මූල්‍යමය ලාභයක් බලාපොරොත්තු නොවන ව්‍යාපෘතියකි.</li>
+						      <li>මෙම අඩවියේ එන සියළු පරිවර්ථක පාදක කරගෙන ඇත්තේ, කොළඹ විශ්වවිද්‍යාලයේ පරිගණක අංශය විසින් නොමිලේ ලබා දෙන එසැණ පරිවර්ථකයේ කේතයයි.</li>
+						      <li>කොළඹ විශ්වවිද්‍යාලය මඟින් ලබාදෙන පරිවර්ථකයේ යම් යම් අඩුලුහුඩුකම් මඟහැරවීම සඳහා මෙම පරිවර්ථකය නිර්මාණය කරන ලදි.</li>
+						      <li>"හෙළකුරු" යනු භාෂා ලංකා ආයතනයේ වෙළඳනාමයක් වේ, එහි සම්පූර්ණ හිමිකාරීත්වය අදාළ ආයතනයට හිමිය. එහි එන පරිවර්තන ක්‍රමය පමණක් මෙහි භාවිතා කර ඇත්තේ එම ක්‍රමය බොහෝ දෙනාට පහසු සහ හුරු පුරුදු බැවිනි.</li>
+						      <li>සිංහල යුනිකේත මඟින් අභය අකුරු මෝස්තරය වෙත පරිවර්තනය කරන පරිවර්ථකය <a href="https://projects.malinthe.com/converter/" target="_blank" rel="noopener noreferrer">මෙහි</a> ඇති පරිවර්ථකය පාදක කරගෙන නිපදවා ඇත. (එම පරිවර්ථකය ද පාදක කරගෙන ඇත්තේ කොළඹ විශ්වවිද්‍යාලය මඟින් ලබාදෙන පරිවර්ථකය යි.)</li>
+					      </ul>
+              </Col>
+            </Row>
           </Container>
       </div>
   );

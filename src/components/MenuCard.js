@@ -1,5 +1,7 @@
 import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faShare } from '@fortawesome/free-solid-svg-icons';
 
 function MenuCard(props) {
   return (
@@ -13,7 +15,7 @@ function MenuCard(props) {
 						  <span className="card-text">{props.endes}</span><br/>
 						  <span className="card-text">{props.sindes}</span>
             </Card.Text>
-            <Button variant="success" href={props.link}>Open Converter</Button>
+            <Button variant="success" href={props.link}><FontAwesomeIcon icon={faShare} /> Open Converter</Button>
         </Card.Body>
     </Card>
   );
