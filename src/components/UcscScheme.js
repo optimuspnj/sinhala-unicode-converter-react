@@ -22,10 +22,10 @@ function UcscScheme() {
         centered
         show={lgShow}
         onHide={() => setLgShow(false)}
-        aria-labelledby="example-modal-sizes-title-lg"
+        aria-labelledby="scheme-modal"
       >
         <Modal.Header closeButton>
-          <Modal.Title id="example-modal-sizes-title-lg">
+          <Modal.Title id="scheme-modal">
             UCSC Translation Scheme
           </Modal.Title>
         </Modal.Header>

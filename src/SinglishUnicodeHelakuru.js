@@ -357,7 +357,7 @@ function copyText(e) {
                       <Button className="float-end mt-2 mb-3" variant="success" id="copy" onClick={copyText} ref={target}><FontAwesomeIcon icon={faCopy} /> Copy</Button>
                       <Overlay target={target.current} show={show} placement="top">
                       {(props) => (
-                        <Tooltip id="overlay-example" {...props}>Copied!</Tooltip>)}
+                        <Tooltip id="overlay-copied" {...props}>Copied!</Tooltip>)}
                       </Overlay>
                       <HelakuruScheme/>
                     </Col>
