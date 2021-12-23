@@ -13,7 +13,7 @@ function About() {
 					      <h3>මෙම අඩවිය ගැන.</h3>
               </Col>  
             </Row>
-            <Row>
+            <Row xs={1} md={2}>
               <Col>
                 <h3 className="text-center">Disclaimer</h3>
 					      <ul>
