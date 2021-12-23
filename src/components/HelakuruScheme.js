@@ -30,7 +30,8 @@ function HelakuruScheme() {
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-        <table style={{margin: 'auto'}}>
+        <div className="table-responsive">
+        <table className="table">
   <tbody><tr>
       <td rowSpan={5} />
       <td />
@@ -45,7 +46,7 @@ function HelakuruScheme() {
     </tr>
     <tr>
       <td style={{textAlign: 'center', verticalAlign: 'top'}}>
-        <table style={{margin: 'auto'}}>
+        <table>
           <tbody><tr>
               <td colSpan={9} className="col1">
                 <p style={{textAlign: 'center'}}>
@@ -338,7 +339,7 @@ function HelakuruScheme() {
       </td>
       <td />
       <td style={{textAlign: 'center', verticalAlign: 'top'}}>
-        <table style={{margin: 'auto'}}>
+        <table>
           <tbody><tr>
               <td colSpan={4} className="col1">
                 <p style={{textAlign: 'center'}}>
@@ -508,7 +509,7 @@ function HelakuruScheme() {
       </td>
       <td />
       <td style={{textAlign: 'center', verticalAlign: 'top'}}>
-        <table style={{margin: 'auto'}}>
+        <table>
           <tbody><tr>
               <td colSpan={15} className="col1">
                 <p style={{textAlign: 'center'}}>
@@ -1085,7 +1086,7 @@ function HelakuruScheme() {
     </tr>
     <tr>
       <td colSpan={5}>
-        <table style={{margin: 'auto'}}>
+        <table>
           <tbody><tr>
               <td colSpan={13} className="col1">
                 <p style={{textAlign: 'center'}}>
@@ -1368,6 +1369,7 @@ function HelakuruScheme() {
       <td colSpan={5} />
     </tr>
   </tbody></table>
+        </div>
         </Modal.Body>
       </Modal>
       </Col>
