@@ -7,9 +7,9 @@ function AlertDissmiss() {
     if (show) {
       return (
         <Alert variant="danger" onClose={() => setShow(false)} dismissible>
-          <Alert.Heading>Hi! We completely re-wrote this app using React.js!</Alert.Heading>
+          <Alert.Heading>Hi there! We completely re-wrote this app using React.js!</Alert.Heading>
           <p>
-            Addition to that, we bumped Bootstrap version to it's latest.
+            Addition to that, we bumped Bootstrap version to its latest version.
             Send us your valuble comments via <Alert.Link href="mailto:34571352+optimuspnj@users.noreply.github.com">34571352+optimuspnj@users.noreply.github.com</Alert.Link>.
           </p>
         </Alert>

@@ -7,18 +7,20 @@ import UnicodeFmabhaya from './UnicodeFmabhaya';
 import FmabhayaUnicode from './FmabhayaUnicode';
 import NavComponent from './components/NavComponent';
 import NavFooter from './components/NavFooter';
+import ErrorPage from './ErrorPage';
 
 function App() {
   return (
     <BrowserRouter>
       <NavComponent/>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="about" element={<About />} />
-          <Route path="ucsc" element={<SinglishUnicodeUcsc />} />
-          <Route path="helakuru" element={<SinglishUnicodeHelakuru />} />
-          <Route path="toabhaya" element={<UnicodeFmabhaya />} />
-          <Route path="tounicode" element={<FmabhayaUnicode />} />
+          <Route exact path="/" element={<Home />} />
+          <Route exact path="about" element={<About />} />
+          <Route exact path="ucsc" element={<SinglishUnicodeUcsc />} />
+          <Route exact path="helakuru" element={<SinglishUnicodeHelakuru />} />
+          <Route exact path="toabhaya" element={<UnicodeFmabhaya />} />
+          <Route exact path="tounicode" element={<FmabhayaUnicode />} />
+          <Route path="*" element={<ErrorPage />} />
         </Routes>
       <NavFooter/>
     </BrowserRouter>
