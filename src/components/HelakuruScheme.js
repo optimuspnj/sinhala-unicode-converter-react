@@ -11,1364 +11,322 @@ import { faScroll } from '@fortawesome/free-solid-svg-icons';
 function HelakuruScheme() {
 
     const [lgShow, setLgShow] = useState(false);
+      
+    return (
+      <Container fluid>
+        <Row>
+          <Col>
+            <Button onClick={() => setLgShow(true)} className="float-end mt-2 mb-3" variant="info"><FontAwesomeIcon icon={faScroll} /> Show Scheme</Button>
+            <Modal size="lg" centered show={lgShow} onHide={() => setLgShow(false)} aria-labelledby="scheme-modal">
+              <Modal.Header closeButton>
+                <Modal.Title id="scheme-modal">Helakuru Translation Scheme</Modal.Title>
+              </Modal.Header>
+              <Modal.Body>
+                <div className="table-responsive">
+                <table className="table">
+  <tbody>
+    <tr>
+      <td>
+        <table>
+          <tbody>
+            <tr className="title">
+              <td colSpan={5}>Vowel Sounds</td>
+            </tr>
+            <tr className="title2">
+              <td colSpan={2}>Short</td>
+              <td colSpan={3}>Long</td>
+            </tr>
+            <tr className="row1">
+              <td className="sinhala">අ</td>
+              <td className="english">a</td>
+              <td className="sinhala">ආ</td>
+              <td className="english">aa</td>
+              <td />
+            </tr>
+            <tr className="row2">
+              <td className="sinhala">ඇ</td>
+              <td className="english">A</td>
+              <td className="sinhala">ඈ</td>
+              <td className="english">Aa</td>
+              <td className="english">AA</td>
+            </tr>
+            <tr className="row1">
+              <td className="sinhala">ඉ</td>
+              <td className="english">i</td>
+              <td className="sinhala">ඊ</td>
+              <td className="english">ii</td>
+              <td />
+            </tr>
+            <tr className="row2">
+              <td className="sinhala">එ</td>
+              <td className="english">e</td>
+              <td className="sinhala">ඒ</td>
+              <td className="english">ee</td>
+              <td />
+            </tr>
+            <tr className="row1">
+              <td className="sinhala">ඔ</td>
+              <td className="english">o</td>
+              <td className="sinhala">ඕ</td>
+              <td className="english">oo</td>
+              <td />
+            </tr>
+            <tr className="row2">
+              <td className="sinhala">උ</td>
+              <td className="english">u</td>
+              <td className="sinhala">ඌ</td>
+              <td className="english">uu</td>
+              <td />
+            </tr>
+            <tr className="row1">
+              <td colSpan={2} />
+              <td className="sinhala">ඖ</td>
+              <td className="english">au</td>
+              <td className="english">ou</td>
+            </tr>
+          </tbody>
+        </table>
+      </td>
+      <td>
+        <table>
+          <tbody>
+            <tr className="title">
+              <td colSpan={4}>Auxiliaries</td>
+            </tr>
+            <tr className="title2">
+              <td colSpan={4}>Special Auxiliaries</td>
+            </tr>
+            <tr className="row3">
+              <td colSpan={2} className="sinhala">්‍ය</td>
+              <td colSpan={2} className="english">Y</td>
+            </tr>
+            <tr className="title2">
+              <td colSpan={4}>Vowel Sound Auxiliaries</td>
+            </tr>
+            <tr className="row4">
+              <td colSpan={2} className="sinhala">ෘ</td>
+              <td colSpan={2} className="english">ru</td>
+            </tr>
+            <tr className="row3">
+              <td colSpan={2} className="sinhala">ෟ</td>
+              <td colSpan={2} className="english">au</td>
+            </tr>
+            <tr className="row4">
+              <td colSpan={2} className="sinhala">ෛ</td>
+              <td colSpan={2} className="english">ai</td>
+            </tr>
+            <tr className="title2">
+              <td colSpan={4}>Nasal Sound Auxiliaries</td>
+            </tr>
+            <tr className="row3">
+              <td className="sinhala">ඬ</td>
+              <td className="english">zda</td>
+              <td colSpan={2} />
+            </tr>
+            <tr className="row4">
+              <td className="sinhala">ඳ</td>
+              <td className="english">zdha</td>
+              <td colSpan={2} className="english">zqa</td>
+            </tr>
+            <tr className="row3">
+              <td className="sinhala">ඟ</td>
+              <td className="english">zga</td>
+              <td colSpan={2} />
+            </tr>
+          </tbody>
+        </table>
+      </td>
+      <td>
+        <table>
+          <tbody>
+            <tr className="title">
+              <td colSpan={12}>Consonants</td>
+            </tr>
+            <tr className="row5">
+              <td className="sinhala">ක</td>
+              <td colSpan={2} className="english">k</td>
+              <td className="sinhala">බ</td>
+              <td className="english">b</td>
+              <td className="sinhala">ඛ</td>
+              <td className="english">kh</td>
+              <td className="sinhala">ඹ</td>
+              <td colSpan={2} className="english">B</td>
+              <td className="sinhala">ං</td>
+              <td className="english">x</td>
+            </tr>
+            <tr className="row6">
+              <td className="sinhala">ග</td>
+              <td colSpan={2} className="english">g</td>
+              <td className="sinhala">ම</td>
+              <td className="english">m</td>
+              <td className="sinhala">ඝ</td>
+              <td className="english">gh</td>
+              <td className="sinhala">ශ</td>
+              <td colSpan={2} className="english">sh</td>
+              <td className="sinhala">ඃ</td>
+              <td className="english">H</td>
+            </tr>
+            <tr className="row5">
+              <td className="sinhala">ච</td>
+              <td colSpan={2} className="english">ch</td>
+              <td className="sinhala">ය</td>
+              <td className="english">y</td>
+              <td className="sinhala">ඡ</td>
+              <td className="english">chh</td>
+              <td className="sinhala">ෂ</td>
+              <td className="english">S</td>
+              <td className="english">Sh</td>
+              <td className="sinhala">ඬ</td>
+              <td className="english">X</td>
+            </tr>
+            <tr className="row6">
+              <td className="sinhala">ජ</td>
+              <td colSpan={2} className="english">j</td>
+              <td className="sinhala">ර</td>
+              <td className="english">r</td>
+              <td className="sinhala">ඨ</td>
+              <td className="english">T</td>
+              <td className="sinhala">ෆ</td>
+              <td colSpan={2} className="english">f</td>
+              <td rowSpan={6} />
+              <td rowSpan={6} />
+            </tr>
+            <tr className="row5">
+              <td className="sinhala">ට</td>
+              <td colSpan={2} className="english">t</td>
+              <td className="sinhala">ල</td>
+              <td className="english">l</td>
+              <td className="sinhala">ඪ</td>
+              <td className="english">D</td>
+              <td className="sinhala">ඥ</td>
+              <td colSpan={2} className="english">zh</td>
+            </tr>
+            <tr className="row6">
+              <td className="sinhala">ඩ</td>
+              <td colSpan={2} className="english">d</td>
+              <td className="sinhala">ව</td>
+              <td className="english">w</td>
+              <td className="sinhala">ථ</td>
+              <td className="english">thh</td>
+              <td className="sinhala">ඤ</td>
+              <td colSpan={2} className="english">zk</td>
+            </tr>
+            <tr className="row5">
+              <td className="sinhala">ත</td>
+              <td colSpan={2} className="english">th</td>
+              <td className="sinhala">ස</td>
+              <td className="english">s</td>
+              <td className="sinhala">ධ</td>
+              <td className="english">dhha</td>
+              <td className="sinhala">ඣ</td>
+              <td colSpan={2} className="english">J</td>
+            </tr>
+            <tr className="row6">
+              <td className="sinhala">ද</td>
+              <td className="english">dh</td>
+              <td className="english">q</td>
+              <td className="sinhala">හ</td>
+              <td className="english">h</td>
+              <td className="sinhala">ඵ</td>
+              <td className="english">ph</td>
+              <td className="sinhala">ළු</td>
+              <td colSpan={2} className="english">Lu</td>
+            </tr>
+            <tr className="row5">
+              <td className="sinhala">න</td>
+              <td colSpan={2} className="english">n</td>
+              <td className="sinhala">ණ</td>
+              <td className="english">N</td>
+              <td className="sinhala">භ</td>
+              <td className="english">bh</td>
+              <td className="sinhala">ළූ</td>
+              <td colSpan={2} className="english">Luu</td>
+            </tr>
+            <tr className="row6">
+              <td className="sinhala">ප</td>
+              <td colSpan={2} className="english">p</td>
+              <td className="sinhala">ළ</td>
+              <td className="english">L</td>
+              <td colSpan={7} />
+            </tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td colSpan={3}>
+        <table>
+          <tbody>
+            <tr className="title">
+              <td colSpan={13}>Deriving Consonants</td>
+            </tr>
+            <tr className="sinhala row7">
+              <td>ක්</td>
+              <td>ක</td>
+              <td>කා</td>
+              <td>කැ</td>
+              <td>කෑ</td>
+              <td>කි</td>
+              <td>කී</td>
+              <td>කු</td>
+              <td>කූ</td>
+              <td>කෙ</td>
+              <td>කේ</td>
+              <td>කො</td>
+              <td>කෝ</td>
+            </tr>
+            <tr className="english row8" >
+              <td>k</td>
+              <td>ka</td>
+              <td>kaa</td>
+              <td>kA</td>
+              <td>kAa</td>
+              <td>ki</td>
+              <td>kii</td>
+              <td>ku</td>
+              <td>kuu</td>
+              <td>ke</td>
+              <td>kee</td>
+              <td>ko</td>
+              <td>koo</td>
+            </tr>
+            <tr className="sinhala row7">
+              <td>කෞ</td>
+              <td>ක්‍ර</td>
+              <td>ක්‍රා</td>
+              <td>ක්‍රැ</td>
+              <td>ක්‍රෑ</td>
+              <td>ක්‍රි</td>
+              <td>ක්‍රී</td>
+              <td>කෘ</td>
+              <td>කෲ</td>
+              <td>ක්‍රෙ</td>
+              <td>ක්‍රේ</td>
+              <td>ක්‍රො</td>
+              <td>ක්‍රෝ</td>
+            </tr>
+            <tr className="english row8">
+              <td>kra</td>
+              <td>kraa</td>
+              <td>kraa</td>
+              <td>krA</td>
+              <td>krAa</td>
+              <td>kri</td>
+              <td>krii</td>
+              <td>kru</td>
+              <td>kruu</td>
+              <td>kre</td>
+              <td>kree</td>
+              <td>kro</td>
+              <td>kroo</td>
+            </tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-  return (
-    <Container fluid>
-    <Row>
-      <Col>
-      <Button onClick={() => setLgShow(true)} className="float-end mt-2 mb-3" variant="info"><FontAwesomeIcon icon={faScroll} /> Show Scheme</Button>
-      <Modal
-        size="lg"
-        centered
-        show={lgShow}
-        onHide={() => setLgShow(false)}
-        aria-labelledby="scheme-modal"
-      >
-        <Modal.Header closeButton>
-          <Modal.Title id="scheme-modal">
-            Helakuru Translation Scheme
-          </Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-        <div className="table-responsive">
-        <table className="table">
-  <tbody><tr>
-      <td rowSpan={5} />
-      <td />
-      <td />
-      <td />
-      <td />
-      <td />
-      <td rowSpan={5} />
-    </tr>
-    <tr>
-      <td colSpan={5} />
-    </tr>
-    <tr>
-      <td style={{textAlign: 'center', verticalAlign: 'top'}}>
-        <table>
-          <tbody><tr>
-              <td colSpan={9} className="col1">
-                <p style={{textAlign: 'center'}}>
-                  <span className="title">Vowel Sounds</span>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td colSpan={3}>
-                <p style={{textAlign: 'center'}}>
-                  <span className="title2">Short</span>
-                </p>
-              </td>
-              <td />
-              <td colSpan={5}>
-                <p style={{textAlign: 'center'}}>
-                  <span className="title2">Long</span>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td className="col2">
-                <p>
-                  <span className="sinhala">අ</span>
-                </p>
-              </td>
-              <td className="col2">
-                <p>
-                  <span className="english">a</span>
-                </p>
-              </td>
-              <td className="col2">
-              </td>
-              <td>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="sinhala">ආ</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">aa</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-              <td className="col3">
-                &nbsp;
-              </td>
-              <td width={30} className="col3">
-              </td>
-            </tr>
-            <tr>
-              <td className="col4">
-                <p>
-                  <span className="sinhala">ඇ</span>
-                </p>
-              </td>
-              <td className="col4">
-                <p>
-                  <span className="english">A</span>
-                </p>
-              </td>
-              <td className="col4">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="sinhala">ඈ</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english">Aa,</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english">AA</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-              <td className="col5">
-                &nbsp;
-              </td>
-            </tr>
-            <tr>
-              <td className="col2">
-                <p>
-                  <span className="sinhala">ඉ</span>
-                </p>
-              </td>
-              <td className="col2">
-                <p>
-                  <span className="english">i</span>
-                </p>
-              </td>
-              <td className="col2">
-              </td>
-              <td>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="sinhala">ඊ</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">ii</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-              <td width={24} className="col3">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td className="col4">
-                <p>
-                  <span className="sinhala">එ</span>
-                </p>
-              </td>
-              <td className="col4">
-                <p>
-                  <span className="english">e</span>
-                </p>
-              </td>
-              <td className="col4">
-                &nbsp;
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="sinhala">ඒ</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english">ee</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-              <td className="col5">
-                &nbsp;
-              </td>
-            </tr>
-            <tr>
-              <td className="col2">
-                <p>
-                  <span className="sinhala">ඔ</span>
-                </p>
-              </td>
-              <td className="col2">
-                <p>
-                  <span className="english">o</span>
-                </p>
-              </td>
-              <td className="col2">
-                &nbsp;
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="sinhala">ඕ</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">oo</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-              <td className="col3">
-                &nbsp;
-              </td>
-              <td className="col3">
-                &nbsp;
-              </td>
-            </tr>
-            <tr>
-              <td className="col4">
-                <p>
-                  <span className="sinhala">උ</span>
-                </p>
-              </td>
-              <td className="col4">
-                <p>
-                  <span className="english">u</span>
-                </p>
-              </td>
-              <td className="col4">
-                &nbsp;
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="sinhala">ඌ</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english">uu</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english" />
-                </p>
-              </td>
-              <td className="col5">
-                &nbsp;
-              </td>
-            </tr>
-            <tr>
-              <td>
-              </td>
-              <td>
-              </td>
-              <td>
-              </td>
-              <td />
-              <td className="col3">
-                <p>
-                  <span className="sinhala">ඖ</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">au,</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">ou</span>
-                </p>
-              </td>
-              <td className="col3" />
-              <td className="col3" />
-              <td className="col3" />
-            </tr>
-          </tbody></table>
-      </td>
-      <td />
-      <td style={{textAlign: 'center', verticalAlign: 'top'}}>
-        <table>
-          <tbody><tr>
-              <td colSpan={4} className="col1">
-                <p style={{textAlign: 'center'}}>
-                  <span className="title">Auxiliaries</span>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td colSpan={4}>
-                <p style={{textAlign: 'center'}}>
-                  <span className="title2">Special Auxiliaries</span>
-                </p>
-              </td>
-            </tr>
-            <tr className="col7">
-              <td>
-                <p>
-                  <span className="sinhala">්‍ය</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span>ධ්‍ය</span>‍
-                </p>
-              </td>
-              <td>
-                <p>
-                  <i>&lt;letter&gt;</i><span className="english">Y</span>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td colSpan={4}>
-                <p style={{textAlign: 'center'}}>
-                  <span className="title2">Vowel Sound Auxiliaries</span>
-                </p>
-              </td>
-            </tr>
-            <tr className="col6">
-              <td>
-                <p>
-                  <span className="sinhala">ෘ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span>කෘ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <i>&lt;letter&gt;</i><span className="english">ru</span>
-                </p>
-              </td>
-              <td>
-                &nbsp;
-              </td>
-            </tr>
-            <tr className="col7">
-              <td>
-                <p>
-                  <span className="sinhala">ෟ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span>චෞ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <i>&lt;letter&gt;</i><span className="english">au</span>
-                </p>
-              </td>
-              <td />
-            </tr>
-            <tr className="col6">
-              <td>
-                <p>
-                  <span className="sinhala">ෛ</span> 
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span>මෛ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <i>&lt;letter&gt;</i><span className="english">ai</span>
-                </p>
-              </td>
-              <td>
-              </td>
-            </tr>
-            <tr>
-              <td colSpan={4}>
-                <p style={{textAlign: 'center'}}>
-                  <span className="title2">Nasal Sound Auxiliaries</span>
-                </p>
-              </td>
-            </tr>
-            <tr className="col7">
-              <td>
-                <p>
-                  <span className="sinhala">ඬ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span>හඬ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english"><b>z</b>da</span>
-                </p>
-              </td>
-              <td>
-                &nbsp;
-              </td>
-            </tr>
-            <tr className="col6">
-              <td>
-                <p>
-                  <span className="sinhala">ඳ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span>හඳ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english"><b>z</b>dha</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english"><b>z</b>qa</span>
-                </p>
-              </td>
-              <td>
-              </td>
-            </tr>
-            <tr className="col7">
-              <td>
-                <p>
-                  <span className="sinhala">ඟ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span>ගඟ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english"><b>z</b>ga</span>
-                </p>
-              </td>
-              <td>
-              </td>
-            </tr>
-          </tbody></table>
-      </td>
-      <td />
-      <td style={{textAlign: 'center', verticalAlign: 'top'}}>
-        <table>
-          <tbody><tr>
-              <td colSpan={15} className="col1">
-                <p style={{textAlign: 'center'}}>
-                  <span className="title">Consonants</span>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td colSpan={6}>
-                <p style={{textAlign: 'center'}}>
-                  <span className="title2">Common</span>
-                </p>
-              </td>
-              <td colSpan={3}>
-                <p style={{textAlign: 'center'}}>
-                  <span className="title2">Aspirated</span>
-                </p>
-              </td>
-              <td />
-              <td colSpan={2}>
-                <p style={{textAlign: 'center'}}>
-                  <span className="title2">Special</span>
-                </p>
-              </td>
-              <td />
-              <td colSpan={2}>
-                <p style={{textAlign: 'center'}}>
-                  <span className="title2">Standalone</span>
-                </p>
-              </td>
-              <td />
-            </tr>
-            <tr>
-              <td className="col6">
-                <p>
-                  <span className="sinhala">ක</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="english">k</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="sinhala">බ</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="english">b</span>
-                </p>
-              </td>
-              <td className="col6" />
-              <td />
-              <td className="col8">
-                <p>
-                  <span className="sinhala">ඛ</span>
-                </p>
-              </td>
-              <td className="col8">
-                <p>
-                  <span className="english">kh</span>
-                </p>
-              </td>
-              <td />
-              <td className="col3">
-                <p>
-                  <span className="sinhala">ඹ</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">B</span>
-                </p>
-              </td>
-              <td />
-              <td className="col2">
-                <p>
-                  <span className="sinhala">ං</span>
-                </p>
-              </td>
-              <td className="col2">
-                <p>
-                  <span className="english">x</span>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td className="col7">
-                <p>
-                  <span className="sinhala">ග</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">g</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="sinhala">ම</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">m</span>
-                </p>
-              </td>
-              <td className="col7">
-                &nbsp;
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col9">
-                <p>
-                  <span className="sinhala">ඝ</span>
-                </p>
-              </td>
-              <td className="col9">
-                <p>
-                  <span className="english">gh</span>
-                </p>
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="sinhala">ශ</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english">sh</span>
-                </p>
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col4">
-                <p>
-                  <span className="sinhala">ඃ</span>
-                </p>
-              </td>
-              <td className="col4">
-                <p>
-                  <span className="english">H</span>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td height={19} className="col6">
-                <p>
-                  <span className="sinhala">ච</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="english">ch</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="sinhala">ය</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="english">y</span>
-                </p>
-              </td>
-              <td className="col6">
-                &nbsp;
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col8">
-                <p>
-                  <span className="sinhala">ඡ</span>
-                </p>
-              </td>
-              <td className="col8">
-                <p>
-                  <span className="english">chh</span>
-                </p>
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="sinhala">ෂ</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">S</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">Sh</span>
-                </p>
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col2">
-                <p>
-                  <span className="sinhala">ඬ</span>
-                </p>
-              </td>
-              <td className="col2">
-                <p>
-                  <span className="english">X</span>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td height={19} className="col7">
-                <p>
-                  <span className="sinhala">ජ</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">j</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="sinhala">ර</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">r</span>
-                </p>
-              </td>
-              <td className="col7">
-                &nbsp;
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col9">
-                <p>
-                  <span className="sinhala">ඨ</span>
-                </p>
-              </td>
-              <td className="col9">
-                <p>
-                  <span className="english">T</span>
-                </p>
-              </td>
-              <td />
-              <td className="col5">
-                <p>
-                  <span className="sinhala">ෆ</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english">f</span>
-                </p>
-              </td>
-              <td>
-                &nbsp;
-              </td>
-            </tr>
-            <tr>
-              <td className="col6">
-                <p>
-                  <span className="sinhala">ට</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="english">t</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="sinhala">ල</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="english">l</span>
-                </p>
-              </td>
-              <td className="col6">
-                &nbsp;
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col8">
-                <p>
-                  <span className="sinhala">ඪ</span>
-                </p>
-              </td>
-              <td className="col8">
-                <p>
-                  <span className="english">D</span>
-                </p>
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="sinhala">ඥ</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">zh</span>
-                </p>
-              </td>
-              <td />
-              <td />
-              <td />
-            </tr>
-            <tr>
-              <td className="col7">
-                <p>
-                  <span className="sinhala">ඩ</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">d</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="sinhala">ව</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">w</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">v</span>
-                </p>
-              </td>
-              <td />
-              <td className="col9">
-                <p>
-                  <span className="sinhala">ථ</span>
-                </p>
-              </td>
-              <td className="col9">
-                <p>
-                  <span className="english">thh</span>
-                </p>
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="sinhala">ඤ</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english">zk</span>
-                </p>
-              </td>
-              <td />
-              <td />
-              <td />
-            </tr>
-            <tr>
-              <td className="col6">
-                <p>
-                  <span className="sinhala">ත</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="english">th</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="sinhala">ස</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="english">s</span>
-                </p>
-              </td>
-              <td className="col6">
-                &nbsp;
-              </td>
-              <td>
-                &nbsp;
-              </td>
-              <td className="col8">
-                <p>
-                  <span className="sinhala">ධ</span>
-                </p>
-              </td>
-              <td className="col8">
-                <p>
-                  <span className="english">dhha</span>
-                </p>
-              </td>
-              <td />
-              <td className="col3">
-                <p>
-                  <span className="sinhala">ඣ</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">J</span>
-                </p>
-              </td>
-              <td />
-              <td />
-              <td />
-            </tr>
-            <tr>
-              <td className="col7">
-                <p>
-                  <span className="sinhala">ද</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">dh</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">q</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="sinhala">හ</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">h</span>
-                </p>
-              </td>
-              <td className="col7" />
-              <td />
-              <td className="col9">
-                <p>
-                  <span className="sinhala">ඵ</span>
-                </p>
-              </td>
-              <td className="col9">
-                <p>
-                  <span className="english">ph</span>
-                </p>
-              </td>
-              <td />
-              <td className="col5">
-                <p>
-                  <span className="sinhala">ළු</span>
-                </p>
-              </td>
-              <td className="col5">
-                <p>
-                  <span className="english">Lu</span>
-                </p>
-              </td>
-              <td />
-              <td />
-              <td />
-            </tr>
-            <tr>
-              <td className="col6">
-                <p>
-                  <span className="sinhala">න</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="english">n</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="sinhala">ණ</span>
-                </p>
-              </td>
-              <td className="col6">
-                <p>
-                  <span className="english">N</span>
-                </p>
-              </td>
-              <td className="col6" />
-              <td />
-              <td className="col8">
-                <p>
-                  <span className="sinhala">භ</span>
-                </p>
-              </td>
-              <td className="col8">
-                <p>
-                  <span className="english">bh</span>
-                </p>
-              </td>
-              <td className="col8" />
-              <td />
-              <td className="col3">
-                <p>
-                  <span className="sinhala">ළූ</span>
-                </p>
-              </td>
-              <td className="col3">
-                <p>
-                  <span className="english">Luu</span>
-                </p>
-              </td>
-              <td />
-              <td />
-              <td />
-            </tr>
-            <tr>
-              <td className="col7">
-                <p>
-                  <span className="sinhala">ප</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">p</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="sinhala">ළ</span>
-                </p>
-              </td>
-              <td className="col7">
-                <p>
-                  <span className="english">L</span>
-                </p>
-              </td>
-              <td className="col7" />
-              <td />
-              <td />
-              <td />
-              <td />
-              <td />
-              <td />
-              <td />
-              <td />
-              <td />
-              <td />
-            </tr>
-          </tbody></table>
-      </td>
-    </tr>
-    <tr>
-      <td colSpan={5} />
-    </tr>
-    <tr>
-      <td colSpan={5}>
-        <table>
-          <tbody><tr>
-              <td colSpan={13} className="col1">
-                <p style={{textAlign: 'center'}}>
-                  <span><strong>Deriving Consonants</strong></span>
-                </p>
-              </td>
-            </tr>
-            <tr className="col10">
-              <td>
-                <p>
-                  <span className="sinhala">ක්</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කා</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කැ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කෑ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කි</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කී</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කු</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කූ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කෙ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කේ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කො</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කෝ</span>
-                </p>
-              </td>
-            </tr>
-            <tr className="col11">
-              <td>
-                <p>
-                  <span className="english">k</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">ka</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kaa</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kA</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kAa</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">ki</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kii</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">ku</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kuu</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">ke</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kee</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">ko</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">koo</span>
-                </p>
-              </td>
-            </tr>
-            <tr className="col10">
-              <td>
-                <p>
-                  <span className="sinhala">කෞ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක්‍ර</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක්‍රා</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක්‍රැ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක්‍රෑ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක්‍රි</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක්‍රී</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කෘ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">කෲ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක්‍රෙ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක්‍රේ</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක්‍රො</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="sinhala">ක්‍රෝ</span>
-                </p>
-              </td>
-            </tr>
-            <tr className="col11">
-              <td>
-                <p>
-                  <span className="english">kau</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kra</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kraa</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">krA</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">krAa</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kri</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">krii</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kru</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kruu</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kre</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kree</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kro</span>
-                </p>
-              </td>
-              <td>
-                <p>
-                  <span className="english">kroo</span>
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-      </td>
-    </tr>
-    <tr>
-      <td colSpan={5} />
-    </tr>
-  </tbody></table>
         </div>
         </Modal.Body>
       </Modal>

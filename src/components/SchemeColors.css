@@ -1,46 +1,46 @@
 .english{
- color: purple;
+ color: rgb(0, 128, 6);
  }
  .sinhala{
- color: navy;
+ color: rgb(75, 31, 3);
  }
  .title{
  font-weight:bold;
- color: navy;
+ color: rgb(68, 5, 29);
+ background-color: #e4e4e4;
  }
  .title2{
  font-weight:bold;
  }
- .col1 {
- background-color: #EBEBEB;
+ 
+ .row1 {
+    background-color: #d8e6f1;
  }
- .col2 {
- background-color: #EBDDB1;
+
+ .row2 {
+    background-color: #ecf2f6;
  }
- .col3 {
- background-color: #E0E2AF;
+
+ .row3 {
+    background-color: #eed3df;
  }
- .col4 {
- background-color: #F7F0DD;
+
+ .row4 {
+    background-color: #f5e7ee;
  }
- .col5 {
- background-color: #F0F1DA;
+
+ .row5 {
+    background-color: #e9fa9e;
  }
- .col6 {
- background-color: #E8F4D0;
+
+ .row6 {
+    background-color: #f8ffcd;
  }
- .col7 {
- background-color: #F5FBEC;
+
+ .row7 {
+    background-color: #ffc7f6;
  }
- .col8 {
- background-color: #DBFB9F;
- }
- .col9 {
- background-color: #f0f7e5;
- }
- .col10{
- background-color: #FCFFB7;
- }
- .col11{
- background-color: #FEFFDF;
+
+ .row8 {
+    background-color: #fff0fc;
  }
