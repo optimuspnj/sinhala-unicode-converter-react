@@ -66,7 +66,7 @@ Open the URL shown in the terminal (default: <http://localhost:5173>).
 
 ## Deployment
 
-The site is automatically deployed to GitHub Pages on every push to `main` via `.github/workflows/deploy-pages.yml`.
+The site is deployed manually to GitHub Pages via `.github/workflows/deploy-pages.yml` (Actions → **Deploy to GitHub Pages** → **Run workflow**). Pushing to `main` only updates the source and does not deploy.
 
 - **Pages source:** Settings → Pages → Build and deployment → Source: GitHub Actions
 - **Custom domain:** `sinhala.prabhashlk.com` (configured in Settings → Pages → Custom domain, with DNS CNAME at Cloudflare pointing to `optimuspnj.github.io`)

@@ -9,7 +9,7 @@ function NavFooter() {
   return (
     <Container fluid>
     <Row>
-      <Col className="bg-dark text-center text-white">&copy; SinhalaUnicode.TK<br/>All Rights Reserved (2019 - { year })</Col>
+      <Col className="bg-dark text-center text-white">&copy; sinhala.prabhashlk.com<br/>All Rights Reserved (2019 - { year })</Col>
     </Row>
   </Container>
   );

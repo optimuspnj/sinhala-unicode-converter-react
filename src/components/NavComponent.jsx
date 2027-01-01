@@ -9,7 +9,7 @@ function NavComponent() {
       <div className="NavComponent">
         <Navbar className="mb-2" collapseOnSelect expand="lg" bg="dark" variant="dark">
             <Container fluid>
-                <Navbar.Brand as={Link} to="/">SinhalaUnicode.TK</Navbar.Brand>
+                <Navbar.Brand as={Link} to="/">sinhala.prabhashlk.com</Navbar.Brand>
                 <Navbar.Toggle aria-controls="responsive-navbar-nav" />
                 <Navbar.Collapse id="responsive-navbar-nav">
                     <Nav className="me-auto">
