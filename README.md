@@ -2,7 +2,7 @@
 
 A collection of real-time Sinhala transliteration tools built with React. Convert between Singlish, Sinhala Unicode, and FMAbhaya legacy font encodings directly in the browser.
 
-**Live demo:** <https://optimuspnj.github.io/sinhala-unicode-converter-react/>
+**Live demo:** <https://sinhala.prabhashlk.com/>
 
 ## Converters
 
@@ -68,8 +68,9 @@ Open the URL shown in the terminal (default: <http://localhost:5173>).
 
 The site is automatically deployed to GitHub Pages on every push to `main` via `.github/workflows/deploy-pages.yml`.
 
-- Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once in the repository settings.
-- The production build uses the repository base path (`/sinhala-unicode-converter-react/`), configured in `vite.config.js`.
+- **Pages source:** Settings → Pages → Build and deployment → Source: GitHub Actions
+- **Custom domain:** `sinhala.prabhashlk.com` (configured in Settings → Pages → Custom domain, with DNS CNAME at Cloudflare pointing to `optimuspnj.github.io`)
+- The production base path is passed from the `configure-pages` action (`BASE_PATH`), so the same build works on both the default Pages URL and the custom domain.
 - A copy of `index.html` is emitted as `404.html` so client-side routes work on direct navigation or refresh.
 
 ## Credits & Disclaimer

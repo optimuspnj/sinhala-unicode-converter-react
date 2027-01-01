@@ -3,9 +3,6 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Must match the GitHub repository name for GitHub Pages project sites.
-const repoName = 'sinhala-unicode-converter-react';
-
 function githubPagesSpaFallback() {
   let outDir;
   return {
@@ -20,9 +17,13 @@ function githubPagesSpaFallback() {
   };
 }
 
-export default defineConfig(({ command, isPreview }) => ({
-  // Project pages are served from /<repo>/, while the dev server stays at /.
-  base: command === 'build' || isPreview ? `/${repoName}/` : '/',
+// The deploy workflow passes the GitHub Pages base path (e.g. "/repo-name"
+// for project pages, or "" for a custom domain) via BASE_PATH.
+const basePath = process.env.BASE_PATH || '/';
+const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
+
+export default defineConfig({
+  base,
   plugins: [react(), githubPagesSpaFallback()],
   build: { outDir: 'build' },
-}));
+});
