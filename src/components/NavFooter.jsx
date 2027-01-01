@@ -1,17 +1,18 @@
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-
 function NavFooter() {
-
   const year = new Date().getFullYear();
 
   return (
-    <Container fluid>
-    <Row>
-      <Col className="bg-dark text-center text-white">&copy; sinhala.prabhashlk.com<br/>All Rights Reserved (2019 - { year })</Col>
-    </Row>
-  </Container>
+    <footer className="app-footer">
+      <div className="nav-container">
+        <div className="footer-inner">
+          <span className="footer-brand">&copy; sinhala.prabhashlk.com</span>
+          <span className="footer-dot" aria-hidden="true">
+            •
+          </span>
+          <span>All rights reserved (2019–{year})</span>
+        </div>
+      </div>
+    </footer>
   );
 }
 

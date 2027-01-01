@@ -1,24 +1,26 @@
-import Card from 'react-bootstrap/Card';
-import Button from 'react-bootstrap/Button';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faShare } from '@fortawesome/free-solid-svg-icons';
 import { Link } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 
 function MenuCard(props) {
   return (
-    <Card>
-        <Card.Body className="text-center">
-            <Card.Title>
-              <h2 className="card-text">{props.head}</h2>
-						  <h3 className="card-text">{props.subhead}</h3>
-            </Card.Title>
-            <Card.Text>
-						  <span className="card-text">{props.endes}</span><br/>
-						  <span className="card-text">{props.sindes}</span>
-            </Card.Text>
-            <Button variant="success" as={Link} to={props.link}><FontAwesomeIcon icon={faShare} /> Open Converter</Button>
-        </Card.Body>
-    </Card>
+    <Link to={props.link} className="converter-card">
+      <div className="card-top">
+        <span className="card-icon" aria-hidden="true">
+          <FontAwesomeIcon icon={props.icon} />
+        </span>
+        <span className="card-tag">{props.tag}</span>
+      </div>
+      <h2>{props.title}</h2>
+      <p className="card-subtitle">{props.subtitle}</p>
+      <p className="card-desc">{props.description}</p>
+      <p className="card-desc-si" lang="si">
+        {props.sinhala}
+      </p>
+      <span className="card-cta">
+        Open converter <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+      </span>
+    </Link>
   );
 }
 

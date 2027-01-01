@@ -1,14 +1,10 @@
 import React, { useRef, useState } from 'react';
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import Button from 'react-bootstrap/Button';
-import Overlay from 'react-bootstrap/Overlay';
-import Tooltip from 'react-bootstrap/Tooltip';
 import UcscScheme from './components/UcscScheme';
+import CopyButton from './components/CopyButton';
+import FlowLabel from './components/FlowLabel';
+import useCopyFeedback from './hooks/useCopyFeedback';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrashAlt } from '@fortawesome/free-solid-svg-icons';
-import { faCopy } from '@fortawesome/free-solid-svg-icons';
+import { faTrashCan } from '@fortawesome/free-solid-svg-icons';
 
 function SinglishUnicodeUcsc() {
 
@@ -273,57 +269,105 @@ function startText() {
     }
 
     document.txtBox.box2.value = text;
+    setHasText(document.txtBox.box1.value.trim().length > 0);
 }
 
 const unicodeRef = useRef(null);
+const inputRef = useRef(null);
+const [hasText, setHasText] = useState(false);
+const { copied, failed, copyText, resetCopy } = useCopyFeedback(unicodeRef);
 
-const [show, setShow] = useState(false);
-  const target = useRef(null);
-
-function copyText(e) {
-  unicodeRef.current.select();
-  document.execCommand('copy');
-    e.target.focus();
-    setShow(!show);
+function handleReset() {
+  setHasText(false);
+  resetCopy();
+  window.setTimeout(() => inputRef.current?.focus(), 0);
 }
 
-  return (
-    <div className="SinglishUnicodeUcsc">
-          <Container fluid>
-            <Row>
-              <Col className="text-center">
-                <h1>Singlish to Unicode Converter</h1>
-					      <h3>[SinGlish [UCSC] Scheme]</h3>
-              </Col>
-            </Row>
-            <Row>
-              <Col>
-                <form name="txtBox" id="txtBox">
-                  <Row>
-                    <Col>
-                      <span>Transliterated (SinGlish [UCSC] Scheme)</span>
-                      <textarea className="form-control" onKeyUp={startText} onSelect={startText} onClick={startText} name="box1" rows={7} defaultValue={""} />
-                      <Button className="float-end mt-2 mb-3" variant="danger" type="reset"><FontAwesomeIcon icon={faTrashAlt} /> Clear</Button>
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col>
-                      <span>Unicode (යුනිකෝඩ්)</span>
-                      <textarea className="form-control" name="box2" id="unicode" rows={7} defaultValue={""} ref={unicodeRef} />
-                      <Button className="float-end mt-2 mb-3" variant="success" id="copy" onClick={copyText} ref={target}><FontAwesomeIcon icon={faCopy} /> Copy</Button>
-                      <Overlay target={target.current} show={show} placement="top">
-                      {(props) => (
-                        <Tooltip id="overlay-copied" {...props}>Copied!</Tooltip>)}
-                      </Overlay>
-                      <UcscScheme/>
-                    </Col>
-                  </Row>
-                </form>
-              </Col>
-            </Row>
-          </Container>
+return (
+  <div className="page-container converter-page">
+    <header className="converter-header">
+      <div className="converter-heading">
+        <span className="eyebrow">
+          <FlowLabel from="Singlish" to="Sinhala Unicode" />
+        </span>
+        <h1>Singlish to Unicode Converter</h1>
+        <p className="page-subtitle">
+          Type phonetically in Singlish and get Sinhala Unicode instantly using
+          the UCSC scheme.
+        </p>
       </div>
-  );
+      <div className="converter-header-actions">
+        <span className="scheme-badge">UCSC Scheme</span>
+        <UcscScheme />
+      </div>
+    </header>
+    <form
+      name="txtBox"
+      id="txtBox"
+      className="converter-workspace"
+      onReset={handleReset}
+    >
+      <section className="editor-panel">
+        <div className="editor-top">
+          <label className="editor-label" htmlFor="ucsc-singlish-input">
+            Singlish input
+          </label>
+          <span className="editor-hint">Type or paste — output updates live</span>
+        </div>
+        <textarea
+          ref={inputRef}
+          id="ucsc-singlish-input"
+          name="box1"
+          className="editor-textarea"
+          rows={8}
+          placeholder="e.g. aayuboewan"
+          defaultValue=""
+          autoComplete="off"
+          spellCheck="false"
+          onInput={startText}
+        />
+        <div className="editor-footer">
+          <button
+            type="reset"
+            className="btn-app btn-app-ghost"
+            disabled={!hasText}
+          >
+            <FontAwesomeIcon icon={faTrashCan} aria-hidden="true" /> Clear
+          </button>
+        </div>
+      </section>
+      <section className="editor-panel editor-panel-output">
+        <div className="editor-top">
+          <label className="editor-label" htmlFor="unicode">
+            Sinhala Unicode
+            <span className="label-secondary" lang="si">
+              යුනිකෝඩ්
+            </span>
+          </label>
+          <span className="readonly-pill">Read-only</span>
+        </div>
+        <textarea
+          ref={unicodeRef}
+          id="unicode"
+          name="box2"
+          className="editor-textarea editor-output"
+          rows={8}
+          placeholder="Sinhala Unicode output will appear here"
+          defaultValue=""
+          readOnly
+        />
+        <div className="editor-footer editor-footer-end">
+          <CopyButton
+            copied={copied}
+            failed={failed}
+            disabled={!hasText}
+            onClick={copyText}
+          />
+        </div>
+      </section>
+    </form>
+  </div>
+);
 }
 
 export default SinglishUnicodeUcsc;

@@ -1,37 +1,42 @@
 import React, { useState } from "react";
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import './SchemeColors.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faScroll } from '@fortawesome/free-solid-svg-icons';
+import FlowLabel from './FlowLabel';
 
 function UcscScheme() {
 
     const [lgShow, setLgShow] = useState(false);
 
   return (
-    <Container fluid>
-    <Row>
-      <Col>
-      <Button onClick={() => setLgShow(true)} className="float-end mt-2 mb-3" variant="info"><FontAwesomeIcon icon={faScroll} /> Show Scheme</Button>
+    <>
+      <button
+        type="button"
+        className="btn-app btn-app-soft btn-app-sm"
+        onClick={() => setLgShow(true)}
+      >
+        <FontAwesomeIcon icon={faScroll} aria-hidden="true" /> Show scheme
+      </button>
       <Modal
-        size="lg"
+        size="xl"
+        scrollable
         centered
         show={lgShow}
         onHide={() => setLgShow(false)}
-        aria-labelledby="scheme-modal"
+        aria-labelledby="ucsc-scheme-modal"
       >
         <Modal.Header closeButton>
-          <Modal.Title id="scheme-modal">
+          <Modal.Title id="ucsc-scheme-modal">
             UCSC Translation Scheme
           </Modal.Title>
         </Modal.Header>
-        <Modal.Body>
-          <div className="table-responsive">
-          <table className="table">
+        <Modal.Body className="scheme-modal-body">
+          <p className="scheme-modal-help">
+            Quick reference for <FlowLabel from="Singlish" to="Unicode" /> mappings. Scroll sideways on smaller screens.
+          </p>
+          <div className="table-responsive scheme-table-wrap">
+          <table className="table scheme-table">
   <tbody>
     <tr>
       <td>
@@ -415,9 +420,7 @@ function UcscScheme() {
           </div>
         </Modal.Body>
       </Modal>
-      </Col>
-    </Row>
-  </Container>
+    </>
   );
 }
 

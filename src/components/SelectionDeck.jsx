@@ -1,22 +1,66 @@
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
 import MenuCard from './MenuCard';
+import FlowLabel from './FlowLabel';
+import {
+  faKeyboard,
+  faLanguage,
+  faRightLeft,
+  faFont,
+} from '@fortawesome/free-solid-svg-icons';
+
+const converters = [
+  {
+    icon: faKeyboard,
+    tag: <FlowLabel from="Singlish" to="Unicode" />,
+    title: 'Singlish to Unicode Converter',
+    subtitle: 'UCSC Scheme',
+    description:
+      'Convert Singlish sounds to Sinhala Unicode using the University of Colombo School of Computing scheme.',
+    sinhala:
+      'කොළඹ විශ්වවිද්‍යාලය මඟින් ලබාදෙන පරිවර්තකයේ ආකාරයට සිංග්ලිෂ් වචන යුනිකේත ක්‍රමයට හැරවීම සඳහා.',
+    link: '/ucsc',
+  },
+  {
+    icon: faLanguage,
+    tag: <FlowLabel from="Singlish" to="Unicode" />,
+    title: 'Singlish to Unicode Converter',
+    subtitle: 'Helakuru Phonetic Scheme',
+    description:
+      "Convert Singlish to Sinhala Unicode using Bhasha Lanka's familiar Helakuru phonetic keyboard layout.",
+    sinhala:
+      'භාෂා ලංකා ආයතනයේ හෙළකුරු යතුරු පුවරුවේ ආකාරයට සිංග්ලිෂ් වචන යුනිකේත ක්‍රමයට හැරවීම සඳහා.',
+    link: '/helakuru',
+  },
+  {
+    icon: faRightLeft,
+    tag: 'Legacy font',
+    title: 'Unicode to FMAbhaya Converter',
+    subtitle: <FlowLabel from="Unicode" to="Wijesekara Layout" />,
+    description:
+      'Convert Sinhala Unicode letters to FMAbhaya format using the Wijesekara keyboard layout.',
+    sinhala:
+      'යුනිකේත ක්‍රමයට ලියන ලද සිංහල අකුරු, විජේසේකර යතුරු පුවරුව සහිත, අභය අකුරු මෝස්තරයට හැරවීම සඳහා.',
+    link: '/toabhaya',
+  },
+  {
+    icon: faFont,
+    tag: 'Legacy font',
+    title: 'FMAbhaya to Unicode Converter',
+    subtitle: <FlowLabel from="Wijesekara" to="Unicode Layout" />,
+    description:
+      'Convert FMAbhaya text written with the Wijesekara keyboard layout back to Sinhala Unicode.',
+    sinhala:
+      'විජේසේකර යතුරු පුවරුව මඟින්, අභය අකුරු මෝස්තරයෙන් ලියන ලද සිංහල අකුරු සිංහල යුනිකේත බවට පරිවර්තනය.',
+    link: '/tounicode',
+  },
+];
 
 function SelectionDeck() {
-
   return (
-    <Container fluid>
-
-    <Row xs={1} md={2} className="g-4 mb-3">
-      <MenuCard head="Singlish to Unicode Converter" subhead="[SinGlish UCSC Scheme]" endes="Convert Sinhala sounds, written in SinGlish to Sinhala Unicode letters according to University of Colombo, School of computing translator's scheme." sindes="කොළඹ විශ්වවිද්‍යාලය මඟින් ලබාදෙන පරිවර්ථකයේ ආකාරයට සිංග්ලිෂ් වචන යුනිකේත ක්‍රමයට හැරවීම සඳහා." link="/ucsc" />
-      <MenuCard head="Singlish to Unicode Converter" subhead="[SinGlish Phonetic Scheme]" endes="Convert Sinhala sounds, which are written in SinGlish to Sinhala Unicode letters according to Bhasha Lanka's Helakuru keyboard's scheme." sindes="භාෂා ලංකා ආයතනයේ හෙළකුරු යතුරු පුවරුවේ ආකාරයට සිංග්ලිෂ් වචන යුනිකේත ක්‍රමයට හැරවීම සඳහා." link="/helakuru" />
-      <MenuCard head="Unicode to FMAbhaya Converter" subhead="[Unicode to Wijesekara Scheme]" endes="Convert Sinhala Unicode letters to FMAbhaya format with Wijesekara Sinhala keyboard layout." sindes="යුනිකේත ක්‍රමයට ලියන ලද සිංහල අකුරු, විජේසේකර යතුරු පුවරුව සහිත, අභය අකුරු මෝස්තරයට හැරවීම සඳහා." link="/toabhaya" />
-      <MenuCard head="FMAbhaya to Unicode Converter" subhead="[Wijesekara to Unicode Scheme]" endes="Convert FMAbhaya format with Wijesekara keyboard layout Sinhala to Unicode format." sindes="විජේසේකර යතුරු පුවරුව මඟින්, අභය අකුරු මෝස්තරයෙන් ලියන ලද සිංහල අකුරු සිංහල යුනිකේත බවට පරිවර්තනය." link="/tounicode" />
-    </Row>
-
-  </Container>
-
+    <div className="converter-grid">
+      {converters.map((converter) => (
+        <MenuCard key={converter.link} {...converter} />
+      ))}
+    </div>
   );
 }
 

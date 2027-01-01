@@ -1,13 +1,10 @@
 import React, { useRef, useState } from 'react';
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import Button from 'react-bootstrap/Button';
-import Overlay from 'react-bootstrap/Overlay';
-import Tooltip from 'react-bootstrap/Tooltip';
+import { Link } from 'react-router-dom';
+import CopyButton from './components/CopyButton';
+import FlowLabel from './components/FlowLabel';
+import useCopyFeedback from './hooks/useCopyFeedback';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrashAlt } from '@fortawesome/free-solid-svg-icons';
-import { faCopy } from '@fortawesome/free-solid-svg-icons';
+import { faTrashCan, faCircleInfo } from '@fortawesome/free-solid-svg-icons';
 
 function FmabhayaUnicode() {
 
@@ -567,56 +564,119 @@ function startText() {
   text = text.replace(/»/g, ",");
 
   document.converter.unicode.value = text;
+  setHasText(document.converter.abhaya.value.trim().length > 0);
 }
 
 const unicodeRef = useRef(null);
+const inputRef = useRef(null);
+const [hasText, setHasText] = useState(false);
+const { copied, failed, copyText, resetCopy } = useCopyFeedback(unicodeRef);
 
-const [show, setShow] = useState(false);
-  const target = useRef(null);
-
-function copyText(e) {
-  unicodeRef.current.select();
-  document.execCommand('copy');
-    e.target.focus();
-    setShow(!show);
+function handleReset() {
+  setHasText(false);
+  resetCopy();
+  window.setTimeout(() => inputRef.current?.focus(), 0);
 }
 
-  return (
-    <div className="FmabhayaUnicode">
-          <Container fluid>
-            <Row>
-              <Col className="text-center">
-                <h1>FMAbhaya to Unicode Converter</h1>
-					      <h3>[Wijesekara to Unicode Scheme]</h3>
-              </Col>
-            </Row>
-            <Row>
-              <Col>
-                <form name="converter" id="txtBox">
-                  <Row>
-                    <Col>
-                      <span>FMAbhaya (අභය)</span>
-                      <textarea className="form-control" onKeyUp={startText} onSelect={startText} onClick={startText} id="abhaya" name="abhaya" rows={7} defaultValue={""} />
-                      <Button className="float-end mt-2 mb-3" variant="danger" type="reset"><FontAwesomeIcon icon={faTrashAlt} /> Clear</Button>
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col>
-                      <span>Unicode (යුනිකෝඩ්)</span>
-                      <textarea className="form-control" name="unicode" id="unicode" rows={7} defaultValue={""} ref={unicodeRef} />
-                      <Button className="float-end mt-2 mb-3" variant="success" id="copy" onClick={copyText} ref={target} style={{fontFamily: '"FMAbhaya X", FMAbhaya, sans-serif!important'}}><FontAwesomeIcon icon={faCopy} /> Copy</Button>
-                      <Overlay target={target.current} show={show} placement="top">
-                      {(props) => (
-                        <Tooltip id="overlay-copied" {...props}>Copied!</Tooltip>)}
-                      </Overlay>
-                    </Col>
-                  </Row>
-                </form>
-              </Col>
-            </Row>
-          </Container>
+return (
+  <div className="page-container converter-page">
+    <header className="converter-header">
+      <div className="converter-heading">
+        <span className="eyebrow">
+          <FlowLabel from="FMAbhaya" to="Unicode" />
+        </span>
+        <h1>FMAbhaya to Unicode Converter</h1>
+        <p className="page-subtitle">
+          Convert FMAbhaya legacy font text back into standard Sinhala Unicode.
+        </p>
+        <p className="converter-switch">
+          Need the reverse direction?{' '}
+          <Link to="/toabhaya">
+            Go to <FlowLabel from="Unicode" to="FMAbhaya" />
+          </Link>
+        </p>
       </div>
-  );
+      <div className="converter-header-actions">
+        <span className="scheme-badge">Wijesekara Layout</span>
+      </div>
+    </header>
+    <div className="info-callout info-callout-muted" role="note">
+      <FontAwesomeIcon icon={faCircleInfo} aria-hidden="true" />
+      <p>
+        Paste FMAbhaya-encoded text created with the Wijesekara keyboard layout.
+        Install the FMAbhaya font to read the input as Sinhala.
+      </p>
+    </div>
+    <form
+      name="converter"
+      id="converter"
+      className="converter-workspace"
+      onReset={handleReset}
+    >
+      <section className="editor-panel">
+        <div className="editor-top">
+          <label className="editor-label" htmlFor="abhaya">
+            FMAbhaya
+            <span className="label-secondary" lang="si">
+              අභය
+            </span>
+          </label>
+          <span className="editor-hint">Type or paste — output updates live</span>
+        </div>
+        <textarea
+          ref={inputRef}
+          id="abhaya"
+          name="abhaya"
+          className="editor-textarea editor-font-fmabhaya"
+          rows={8}
+          placeholder="Paste FMAbhaya text here… e.g. wdhqfndajka"
+          defaultValue=""
+          autoComplete="off"
+          spellCheck="false"
+          onInput={startText}
+        />
+        <div className="editor-footer">
+          <button
+            type="reset"
+            className="btn-app btn-app-ghost"
+            disabled={!hasText}
+          >
+            <FontAwesomeIcon icon={faTrashCan} aria-hidden="true" /> Clear
+          </button>
+        </div>
+      </section>
+      <section className="editor-panel editor-panel-output">
+        <div className="editor-top">
+          <label className="editor-label" htmlFor="unicode">
+            Sinhala Unicode
+            <span className="label-secondary" lang="si">
+              යුනිකෝඩ්
+            </span>
+          </label>
+          <span className="readonly-pill">Read-only</span>
+        </div>
+        <textarea
+          ref={unicodeRef}
+          id="unicode"
+          name="unicode"
+          className="editor-textarea editor-output"
+          rows={8}
+          placeholder="Sinhala Unicode output will appear here"
+          defaultValue=""
+          readOnly
+        />
+        <div className="editor-footer editor-footer-end">
+          <CopyButton
+            copied={copied}
+            failed={failed}
+            disabled={!hasText}
+            onClick={copyText}
+          />
+        </div>
+      </section>
+    </form>
+  </div>
+);
 }
 
 export default FmabhayaUnicode;

@@ -1,8 +1,4 @@
 import React, { useState } from "react";
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import './SchemeColors.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -13,17 +9,31 @@ function HelakuruScheme() {
     const [lgShow, setLgShow] = useState(false);
       
     return (
-      <Container fluid>
-        <Row>
-          <Col>
-            <Button onClick={() => setLgShow(true)} className="float-end mt-2 mb-3" variant="info"><FontAwesomeIcon icon={faScroll} /> Show Scheme</Button>
-            <Modal size="lg" centered show={lgShow} onHide={() => setLgShow(false)} aria-labelledby="scheme-modal">
-              <Modal.Header closeButton>
-                <Modal.Title id="scheme-modal">Helakuru Translation Scheme</Modal.Title>
-              </Modal.Header>
-              <Modal.Body>
-                <div className="table-responsive">
-                <table className="table">
+      <>
+        <button
+          type="button"
+          className="btn-app btn-app-soft btn-app-sm"
+          onClick={() => setLgShow(true)}
+        >
+          <FontAwesomeIcon icon={faScroll} aria-hidden="true" /> Show scheme
+        </button>
+        <Modal
+          size="xl"
+          scrollable
+          centered
+          show={lgShow}
+          onHide={() => setLgShow(false)}
+          aria-labelledby="helakuru-scheme-modal"
+        >
+          <Modal.Header closeButton>
+            <Modal.Title id="helakuru-scheme-modal">Helakuru Translation Scheme</Modal.Title>
+          </Modal.Header>
+          <Modal.Body className="scheme-modal-body">
+            <p className="scheme-modal-help">
+              Quick reference for Helakuru phonetic mappings. Scroll sideways on smaller screens.
+            </p>
+            <div className="table-responsive scheme-table-wrap">
+            <table className="table scheme-table">
   <tbody>
     <tr>
       <td>
@@ -328,11 +338,9 @@ function HelakuruScheme() {
 </table>
 
         </div>
-        </Modal.Body>
-      </Modal>
-      </Col>
-    </Row>
-  </Container>
+          </Modal.Body>
+        </Modal>
+      </>
   );
 }
 

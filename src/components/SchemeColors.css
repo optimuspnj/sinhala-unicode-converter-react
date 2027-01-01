@@ -1,46 +1,118 @@
-.english{
- color: rgb(0, 128, 6);
- }
- .sinhala{
- color: rgb(75, 31, 3);
- }
- .title{
- font-weight:bold;
- color: rgb(68, 5, 29);
- background-color: #e4e4e4;
- }
- .title2{
- font-weight:bold;
- }
- 
- .row1 {
-    background-color: #d8e6f1;
- }
+.scheme-table-wrap {
+  padding: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow-x: auto;
+}
 
- .row2 {
-    background-color: #ecf2f6;
- }
+.scheme-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+}
 
- .row3 {
-    background-color: #eed3df;
- }
+.scheme-table > :not(caption) > * > * {
+  padding: 0;
+  border-bottom: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
 
- .row4 {
-    background-color: #f5e7ee;
- }
+.scheme-table > tbody > tr > td {
+  padding: 0 1rem 0.85rem 0;
+  vertical-align: top;
+  border: 0;
+}
 
- .row5 {
-    background-color: #e9fa9e;
- }
+.scheme-table > tbody > tr > td:last-child {
+  padding-right: 0;
+}
 
- .row6 {
-    background-color: #f8ffcd;
- }
+.scheme-table > tbody > tr:last-child > td {
+  padding-bottom: 0;
+}
 
- .row7 {
-    background-color: #ffc7f6;
- }
+.scheme-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
 
- .row8 {
-    background-color: #fff0fc;
- }
+.scheme-table table td {
+  padding: 0.36rem 0.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.scheme-table table tr:last-child td {
+  border-bottom: 0;
+}
+
+.scheme-table .title {
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: #0f172a !important;
+  color: #ffffff !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.scheme-table .title2 {
+  padding-top: 0.55rem;
+  background: transparent !important;
+  color: #64748b;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.scheme-table .english {
+  color: #0f766e;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.scheme-table .sinhala {
+  color: #0f172a;
+  font-family: 'Noto Sans Sinhala', 'Iskoola Pota', 'Nirmala UI', sans-serif;
+  font-size: 0.95rem;
+}
+
+.scheme-table .row1 {
+  background-color: #eff6ff;
+}
+
+.scheme-table .row2 {
+  background-color: #f8fafc;
+}
+
+.scheme-table .row3 {
+  background-color: #fff1f2;
+}
+
+.scheme-table .row4 {
+  background-color: #fff7ed;
+}
+
+.scheme-table .row5 {
+  background-color: #ecfdf5;
+}
+
+.scheme-table .row6 {
+  background-color: #f7fee7;
+}
+
+.scheme-table .row7 {
+  background-color: #fdf2f8;
+}
+
+.scheme-table .row8 {
+  background-color: #faf5ff;
+}

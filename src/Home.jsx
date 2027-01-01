@@ -1,15 +1,23 @@
-import Container from 'react-bootstrap/Container';
 import SelectionDeck from './components/SelectionDeck';
 
 function Home() {
   return (
-      <div className="Home">
-          <Container fluid>
-            <h1 className="text-center">Sinhala Unicode Real-Time Translators</h1>
-		        <h1 className="text-center">සිංහල යුනිකේත එසැණ පරිවර්ථක</h1>
-            <SelectionDeck/>
-          </Container>
-      </div>
+    <div className="page-container home-page">
+      <section className="hero">
+        <span className="eyebrow">Real-time Sinhala transliteration</span>
+        <h1>
+          Sinhala Unicode <span className="accent">Real-Time Translators</span>
+        </h1>
+        <p className="hero-sinhala" lang="si">
+          සිංහල යුනිකේත එසැණ පරිවර්ථක
+        </p>
+        <p className="hero-lead">
+          Convert instantly between Singlish, Sinhala Unicode, and FMAbhaya
+          legacy font encodings — right in your browser.
+        </p>
+      </section>
+      <SelectionDeck />
+    </div>
   );
 }
 
