@@ -1,70 +1,67 @@
-# Getting Started with Create React App
+# Sinhala Unicode Converter
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A collection of real-time Sinhala transliteration tools built with React. Convert between Singlish, Sinhala Unicode, and FMAbhaya legacy font encodings directly in the browser.
 
-## Available Scripts
+## Converters
 
-In the project directory, you can run:
+- **Singlish → Unicode (UCSC Scheme)** — Transliterate Singlish text based on the University of Colombo School of Computing scheme.
+- **Singlish → Unicode (Helakuru Phonetic Scheme)** — Transliterate Singlish text using the Helakuru phonetic keyboard layout.
+- **Unicode → FMAbhaya** — Convert Sinhala Unicode text to FMAbhaya font encoding.
+- **FMAbhaya → Unicode** — Convert FMAbhaya font text back to Sinhala Unicode.
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- [React](https://react.dev/) 19
+- [Vite](https://vite.dev/) 8
+- [React Router](https://reactrouter.com/) 7
+- [React Bootstrap](https://react-bootstrap.github.io/) with [Bootstrap](https://getbootstrap.com/) 5
+- [Font Awesome](https://fontawesome.com/) 7
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+Requires Node.js `20.19+` or `22.12+`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm run dev
+```
 
-### `npm run build`
+Open the URL shown in the terminal (default: <http://localhost:5173>).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Scripts
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server with hot reload |
+| `npm start` | Alias for `npm run dev` |
+| `npm run build` | Build the production bundle to `build/` |
+| `npm run preview` | Preview the production build locally |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project Structure
 
-### `npm run eject`
+```text
+.
+├── index.html              # Vite HTML entry
+├── public/                 # Static assets (manifest, robots.txt)
+├── src/
+│   ├── App.jsx             # Routes
+│   ├── Home.jsx            # Converter selection page
+│   ├── components/         # Shared UI components
+│   └── *Converter pages*   # Converter implementations
+└── vite.config.js
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Routes
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Path | Page |
+| --- | --- |
+| `/` | Home |
+| `/about` | About |
+| `/ucsc` | Singlish → Unicode (UCSC Scheme) |
+| `/helakuru` | Singlish → Unicode (Helakuru Phonetic Scheme) |
+| `/toabhaya` | Unicode → FMAbhaya |
+| `/tounicode` | FMAbhaya → Unicode |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Credits & Disclaimer
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is intended for educational, non-commercial use. The converters are based on the free converter provided by the School of Computing, University of Colombo, Sri Lanka, and on the [Unicode to FMAbhaya converter](https://projects.malinthe.com/converter/). Helakuru is a brand name of Bhasha Lanka; this project only uses the familiar phonemic transliteration scheme for user convenience.
