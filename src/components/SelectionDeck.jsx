@@ -9,10 +9,10 @@ function SelectionDeck() {
     <Container fluid>
 
     <Row xs={1} md={2} className="g-4 mb-3">
-      <MenuCard head="Singlish to Unicode Converter" subhead="[SinGlish UCSC Scheme]" endes="Convert Sinhala sounds, written in SinGlish to Sinhala Unicode letters according to University of Colombo, School of computing translator's scheme." sindes="කොළඹ විශ්වවිද්‍යාලය මඟින් ලබාදෙන පරිවර්ථකයේ ආකාරයට සිංග්ලිෂ් වචන යුනිකේත ක්‍රමයට හැරවීම සඳහා." link="ucsc" />
-      <MenuCard head="Singlish to Unicode Converter" subhead="[SinGlish Phonetic Scheme]" endes="Convert Sinhala sounds, which are written in SinGlish to Sinhala Unicode letters according to Bhasha Lanka's Helakuru keyboard's scheme." sindes="භාෂා ලංකා ආයතනයේ හෙළකුරු යතුරු පුවරුවේ ආකාරයට සිංග්ලිෂ් වචන යුනිකේත ක්‍රමයට හැරවීම සඳහා." link="helakuru" />
-      <MenuCard head="Unicode to FMAbhaya Converter" subhead="[Unicode to Wijesekara Scheme]" endes="Convert Sinhala Unicode letters to FMAbhaya format with Wijesekara Sinhala keyboard layout." sindes="යුනිකේත ක්‍රමයට ලියන ලද සිංහල අකුරු, විජේසේකර යතුරු පුවරුව සහිත, අභය අකුරු මෝස්තරයට හැරවීම සඳහා." link="toabhaya" />
-      <MenuCard head="FMAbhaya to Unicode Converter" subhead="[Wijesekara to Unicode Scheme]" endes="Convert FMAbhaya format with Wijesekara keyboard layout Sinhala to Unicode format." sindes="විජේසේකර යතුරු පුවරුව මඟින්, අභය අකුරු මෝස්තරයෙන් ලියන ලද සිංහල අකුරු සිංහල යුනිකේත බවට පරිවර්තනය." link="tounicode" />
+      <MenuCard head="Singlish to Unicode Converter" subhead="[SinGlish UCSC Scheme]" endes="Convert Sinhala sounds, written in SinGlish to Sinhala Unicode letters according to University of Colombo, School of computing translator's scheme." sindes="කොළඹ විශ්වවිද්‍යාලය මඟින් ලබාදෙන පරිවර්ථකයේ ආකාරයට සිංග්ලිෂ් වචන යුනිකේත ක්‍රමයට හැරවීම සඳහා." link="/ucsc" />
+      <MenuCard head="Singlish to Unicode Converter" subhead="[SinGlish Phonetic Scheme]" endes="Convert Sinhala sounds, which are written in SinGlish to Sinhala Unicode letters according to Bhasha Lanka's Helakuru keyboard's scheme." sindes="භාෂා ලංකා ආයතනයේ හෙළකුරු යතුරු පුවරුවේ ආකාරයට සිංග්ලිෂ් වචන යුනිකේත ක්‍රමයට හැරවීම සඳහා." link="/helakuru" />
+      <MenuCard head="Unicode to FMAbhaya Converter" subhead="[Unicode to Wijesekara Scheme]" endes="Convert Sinhala Unicode letters to FMAbhaya format with Wijesekara Sinhala keyboard layout." sindes="යුනිකේත ක්‍රමයට ලියන ලද සිංහල අකුරු, විජේසේකර යතුරු පුවරුව සහිත, අභය අකුරු මෝස්තරයට හැරවීම සඳහා." link="/toabhaya" />
+      <MenuCard head="FMAbhaya to Unicode Converter" subhead="[Wijesekara to Unicode Scheme]" endes="Convert FMAbhaya format with Wijesekara keyboard layout Sinhala to Unicode format." sindes="විජේසේකර යතුරු පුවරුව මඟින්, අභය අකුරු මෝස්තරයෙන් ලියන ලද සිංහල අකුරු සිංහල යුනිකේත බවට පරිවර්තනය." link="/tounicode" />
     </Row>
 
   </Container>

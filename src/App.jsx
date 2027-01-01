@@ -9,9 +9,11 @@ import NavComponent from './components/NavComponent';
 import NavFooter from './components/NavFooter';
 import ErrorPage from './ErrorPage';
 
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <NavComponent/>
         <Routes>
           <Route exact path="/" element={<Home />} />
